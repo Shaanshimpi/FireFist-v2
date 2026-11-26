@@ -3,7 +3,7 @@
     height: 130vh;
     /* background: url('./public/images/header-logo.jpg') no-repeat center center; */
     /* background-color: rgba(233, 44, 44); */
-    background: url('../images/header-logo-2.jpg') no-repeat center center;
+    background: url('/images/header-logo-2.jpg') no-repeat center center;
     background: url('https://img.freepik.com/free-photo/sports-car-races-through-dark-blurred-motion-generative-ai_188544-12490.jpg?t=st=1730887621~exp=1730891221~hmac=de7ba0a78d72144cc8d8549a14578c23ff881ece4d6c366f436cb91463e85bd4&w=996') no-repeat center center;
     
     background-size: cover;

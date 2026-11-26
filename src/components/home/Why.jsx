@@ -2,7 +2,7 @@ import React, {useState} from 'react'
 import './Why.css'
 function Why() {
     const [cursorStyle, setCursorStyle] = useState({})
-    const [image, setImage] = useState(`../images/legendary.webp`)
+    const [image, setImage] = useState(`/images/legendary.webp`)
     const [titles, setTitles] = useState([
         `Custom Website Design`,
         `E-commerce Solutions`,
@@ -29,7 +29,7 @@ function Why() {
     const handleMouseEnter = (event) => {
         const imageList = [`legendary.webp`, `bar.webp`, `genk.webp`,`phone.webp`]
         const eleId = event.target.id.replace("why-sec-","");
-        eleId && setImage(`../images/${imageList[parseInt(eleId)]}`)
+        eleId && setImage(`/images/${imageList[parseInt(eleId)]}`)
         document.querySelector(".cursor-diff").style.display = "none";
         
         

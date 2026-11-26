@@ -2,7 +2,7 @@ import Header from './components/home/Header'
 import Quote from './components/home/Quote'
 import Why from './components/home/Why'
 import Loading from './components/home/Loading';
-import Motion from './components/home/motion';
+import Motion from './components/home/Motion';
 import VideoSection from './components/home/VideoSection';
 import Designs from './components/home/Designs';
 import Onwards from './components/home/Onwards';

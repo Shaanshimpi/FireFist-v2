@@ -161,7 +161,7 @@ function Motion() {
                 <div className="plus-div">
                     <div className="plus-vert plus-dim"></div>
                     <div className="plus-hori plus-dim"></div>
-                    <img className="missile" src="./images/missile.svg" alt="" />
+                    <img className="missile" src="/images/missile.svg" alt="" />
                 </div>
                 <h2>STILLS</h2>
             </div>
