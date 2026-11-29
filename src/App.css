@@ -4,7 +4,6 @@ body{
 }
 *{
     cursor: none;
-    z-index: 4;
 }
 a{
     text-decoration: none;
@@ -43,10 +42,12 @@ body::-webkit-scrollbar-thumb {
     background-color: white;
     border-radius: 50%;
     position: fixed;
-    z-index: 100;
-
+    top: 0;
+    left: 0;
+    z-index: 1000;
     pointer-events: none;
     mix-blend-mode: difference;
+    will-change: transform;
 }
 
 .whole-page{

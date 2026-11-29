@@ -47,8 +47,10 @@
 }
 
 .pin-char {
-    display: none; /* Start with display none */
-    font-weight: bold; /* Add bold to make the difference more visible */
+    display: inline-block;
+    opacity: 0;
+    font-weight: bold;
+    will-change: opacity;
 }
 
 /* Add a wrapper for the blend mode */

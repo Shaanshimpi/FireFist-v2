@@ -37,21 +37,20 @@ function Pinned() {
             }
         })
 
-        // Characters display animation
+        // Characters opacity animation
         gsap.fromTo('.pin-char', 
             {
-                display: 'none',
+                opacity: 0,
             },
             {
-                display: 'block',
-                stagger: 1,
+                opacity: 1,
+                stagger: 0.05,
                 scrollTrigger: {
                     trigger: '.pinned',
                     start: "top top",
                     end: "bottom bottom",
                     scrub: 1,     
                     pin: false,
-                    // markers: true    
                 }
             }
         )

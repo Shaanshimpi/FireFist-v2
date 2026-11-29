@@ -5,6 +5,7 @@ import './Designs.css'
 import { getDocs } from "firebase/firestore";
 import { q } from '../../firebase'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 // eslint-disable-next-line react/prop-types
 function Designs({catArray, setCatArray, setLoading, loading}) {
 
@@ -47,8 +48,10 @@ function Designs({catArray, setCatArray, setLoading, loading}) {
 
                 setCatArray(categories);
                 setLoading(false);
+                setTimeout(() => ScrollTrigger.refresh(), 200);
             } catch (error) {
                 console.error("Error fetching data:", error);
+                setLoading(false);
             }
         };
 

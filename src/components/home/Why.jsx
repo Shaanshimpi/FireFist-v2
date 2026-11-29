@@ -1,7 +1,7 @@
-import React, {useState} from 'react'
+import React, {useState, useRef} from 'react'
 import './Why.css'
 function Why() {
-    const [cursorStyle, setCursorStyle] = useState({})
+    const cursorFollowRef = useRef(null)
     const [image, setImage] = useState(`/images/legendary.webp`)
     const [titles, setTitles] = useState([
         `Custom Website Design`,
@@ -10,29 +10,27 @@ function Why() {
         `Mobile App Development`
     ])
 
-    const handleMouseMove=(event)=> {
+    const handleMouseMove = (event) => {
+        if (!cursorFollowRef.current) return;
         const deg = ((event.clientX - (screen.width/2))/ (screen.width/2))*35;
-        
-            setCursorStyle({
-
-                transform: `translate(${Math.min(event.clientX,screen.width)+20}px,${event.clientY+50}px) rotate(${deg}deg)`,
-                // transitionDuration: `20ms`,
-                transition:'0.1s transform  ease'
-            })
-        
+        const x = Math.min(event.clientX, screen.width) + 20;
+        const y = event.clientY + 50;
+        cursorFollowRef.current.style.transform = `translate(${x}px, ${y}px) rotate(${deg}deg)`;
     }
-    const handleMouseLeave = (event) => {
-        document.getElementById('cursor-follow').style.transform = 'translate(0,0)';
-        document.querySelector(".cursor-diff").style.display = "block";
+    const handleMouseLeave = () => {
+        if (cursorFollowRef.current) {
+            cursorFollowRef.current.style.transform = 'translate(0,0)';
+        }
+        const diff = document.querySelector(".cursor-diff");
+        if (diff) diff.style.display = "block";
     }
 
     const handleMouseEnter = (event) => {
         const imageList = [`legendary.webp`, `bar.webp`, `genk.webp`,`phone.webp`]
         const eleId = event.target.id.replace("why-sec-","");
         eleId && setImage(`/images/${imageList[parseInt(eleId)]}`)
-        document.querySelector(".cursor-diff").style.display = "none";
-        
-        
+        const diff = document.querySelector(".cursor-diff");
+        if (diff) diff.style.display = "none";
     }
     
   return (
@@ -45,7 +43,7 @@ function Why() {
             </div>
         })}
       </div>
-      <div className="cursor-follow" style={cursorStyle} id='cursor-follow'>
+      <div className="cursor-follow" ref={cursorFollowRef} id='cursor-follow'>
         <img src={image} alt="" />
       </div>
     </div>
